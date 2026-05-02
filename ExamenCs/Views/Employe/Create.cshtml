@@ -1,0 +1,126 @@
+@model EmployeFormViewModel
+@{
+    ViewData["Title"] = Model.Id.HasValue ? "Éditer un employé" : "Ajouter un employé";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <h1 class="h3 mb-4">
+                <i class="fas fa-user-plus"></i> 
+                @(Model.Id.HasValue ? "Éditer un employé" : "Ajouter un employé")
+            </h1>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <form method="post" novalidate class="needs-validation">
+                        @Html.AntiForgeryToken()
+                        @if (Model.Id.HasValue)
+                        {
+                            <input type="hidden" asp-for="Id" />
+                        }
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="Matricule" class="form-label">Matricule *</label>
+                                <input asp-for="Matricule" class="form-control" placeholder="EMP202401" required />
+                                <span asp-validation-for="Matricule" class="invalid-feedback d-block text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Email" class="form-label">Email *</label>
+                                <input asp-for="Email" type="email" class="form-control" required />
+                                <span asp-validation-for="Email" class="invalid-feedback d-block text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="Prenom" class="form-label">Prénom *</label>
+                                <input asp-for="Prenom" class="form-control" required />
+                                <span asp-validation-for="Prenom" class="invalid-feedback d-block text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Nom" class="form-label">Nom *</label>
+                                <input asp-for="Nom" class="form-control" required />
+                                <span asp-validation-for="Nom" class="invalid-feedback d-block text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="DateNaissance" class="form-label">Date de naissance *</label>
+                                <input asp-for="DateNaissance" type="date" class="form-control" required />
+                                <span asp-validation-for="DateNaissance" class="invalid-feedback d-block text-danger"></span>
+                                <small class="text-muted">L'employé doit avoir au moins 18 ans</small>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Genre" class="form-label">Genre *</label>
+                                <select asp-for="Genre" class="form-select" required>
+                                    <option value="">-- Sélectionner --</option>
+                                    <option value="M">Masculin</option>
+                                    <option value="F">Féminin</option>
+                                </select>
+                                <span asp-validation-for="Genre" class="invalid-feedback d-block text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="DepartementId" class="form-label">Département *</label>
+                                <select asp-for="DepartementId" asp-items="Model.Departements.Select(d => new SelectListItem { Value = d.Id.ToString(), Text = d.Nom })" class="form-select" required>
+                                    <option value="">-- Sélectionner --</option>
+                                </select>
+                                <span asp-validation-for="DepartementId" class="invalid-feedback d-block text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="PosteId" class="form-label">Poste *</label>
+                                <select asp-for="PosteId" asp-items="Model.Postes.Select(p => new SelectListItem { Value = p.Id.ToString(), Text = p.Intitule })" class="form-select" required>
+                                    <option value="">-- Sélectionner --</option>
+                                </select>
+                                <span asp-validation-for="PosteId" class="invalid-feedback d-block text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label asp-for="DateEmbauche" class="form-label">Date d'embauche *</label>
+                                <input asp-for="DateEmbauche" type="date" class="form-control" required />
+                                <span asp-validation-for="DateEmbauche" class="invalid-feedback d-block text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> @(Model.Id.HasValue ? "Mettre à jour" : "Créer")
+                            </button>
+                            <a href="@Url.Action("Index", "Employe")" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Annuler
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            'use strict';
+            window.addEventListener('load', function () {
+                var forms = document.querySelectorAll('.needs-validation');
+                Array.prototype.slice.call(forms).forEach(function (form) {
+                    form.addEventListener('submit', function (event) {
+                        if (!form.checkValidity()) {
+                            event.preventDefault();
+                            event.stopPropagation();
+                        }
+                        form.classList.add('was-validated');
+                    }, false);
+                });
+            }, false);
+        })();
+    </script>
+}

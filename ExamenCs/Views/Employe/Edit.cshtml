@@ -1,0 +1,26 @@
+@{
+    ViewData["Title"] = "Éditer un employé";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <h1 class="h3 mb-4">
+                <i class="fas fa-user-edit"></i> Éditer un employé
+            </h1>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <form method="post" action="@Url.Action("Edit", "Employe")" novalidate class="needs-validation">
+                        @Html.AntiForgeryToken()
+                        <partial name="Create" />
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

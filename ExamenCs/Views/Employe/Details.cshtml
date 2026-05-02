@@ -1,0 +1,151 @@
+@model EmployeDetailViewModel
+@{
+    ViewData["Title"] = "Détails - " + Model.NomComplet;
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-10">
+            <h1 class="h3 mb-4">
+                <i class="fas fa-user-circle"></i> 
+                Détails de l'employé
+            </h1>
+        </div>
+        <div class="col-md-2 text-end">
+            <a href="@Url.Action("Edit", "Employe", new { id = Model.Id })" class="btn btn-warning">
+                <i class="fas fa-edit"></i> Éditer
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Informations personnelles</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless mb-0">
+                        <tr>
+                            <th width="40%">Matricule</th>
+                            <td><strong>@Model.Matricule</strong></td>
+                        </tr>
+                        <tr>
+                            <th>Nom complet</th>
+                            <td>@Model.NomComplet</td>
+                        </tr>
+                        <tr>
+                            <th>Email</th>
+                            <td><a href="mailto:@Model.Email">@Model.Email</a></td>
+                        </tr>
+                        <tr>
+                            <th>Date de naissance</th>
+                            <td>@Model.DateNaissance.ToString("dd/MM/yyyy") (Âge: @Model.Age ans)</td>
+                        </tr>
+                        <tr>
+                            <th>Genre</th>
+                            <td>@(Model.Genre == "M" ? "Masculin" : "Féminin")</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Informations professionnelles</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless mb-0">
+                        <tr>
+                            <th width="40%">Département</th>
+                            <td>@Model.DepartementNom</td>
+                        </tr>
+                        <tr>
+                            <th>Poste</th>
+                            <td>@Model.PosteIntitule</td>
+                        </tr>
+                        <tr>
+                            <th>Date d'embauche</th>
+                            <td>@Model.DateEmbauche.ToString("dd/MM/yyyy")</td>
+                        </tr>
+                        <tr>
+                            <th>Ancienneté</th>
+                            <td>@Model.AncienneteMois mois</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Contrat actuel</h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.ContratId.HasValue)
+                    {
+                        <table class="table table-borderless mb-0">
+                            <tr>
+                                <th width="40%">Type</th>
+                                <td>
+                                    <span class="badge bg-@Model.StatutBadgeColor">
+                                        @Model.StatutBadge
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Salaire</th>
+                                <td>@Model.SalaireActuel?.ToString("C")</td>
+                            </tr>
+                        </table>
+                        <a href="@Url.Action("Contrats", "Employe", new { employeId = Model.Id })" class="btn btn-sm btn-info mt-3">
+                            <i class="fas fa-file-contract"></i> Voir tous les contrats
+                        </a>
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-0">Pas de contrat actif</p>
+                        <a href="@Url.Action("AjouterContrat", "Employe", new { employeId = Model.Id })" class="btn btn-sm btn-primary mt-3">
+                            <i class="fas fa-plus"></i> Ajouter un contrat
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0">Actions rapides</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="@Url.Action("AjouterContrat", "Employe", new { employeId = Model.Id })" 
+                           class="btn btn-outline-primary">
+                            <i class="fas fa-file-contract"></i> Ajouter un contrat
+                        </a>
+                        <a href="@Url.Action("Edit", "Employe", new { id = Model.Id })" 
+                           class="btn btn-outline-warning">
+                            <i class="fas fa-edit"></i> Modifier
+                        </a>
+                        <a href="@Url.Action("Delete", "Employe", new { id = Model.Id })" 
+                           class="btn btn-outline-danger">
+                            <i class="fas fa-trash"></i> Supprimer
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a href="@Url.Action("Index", "Employe")" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Retour à la liste
+        </a>
+    </div>
+</div>

@@ -1,0 +1,99 @@
+@model ContratFormViewModel
+@{
+    ViewData["Title"] = "Ajouter un contrat";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <h1 class="h3 mb-4">
+                <i class="fas fa-file-contract"></i> Ajouter un contrat
+            </h1>
+
+            <div class="card shadow-sm mb-3">
+                <div class="card-header bg-light">
+                    <strong>Employé :</strong> @Model.EmployeNom
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <form method="post" novalidate class="needs-validation">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="EmployeId" />
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="TypeContrat" class="form-label">Type de contrat *</label>
+                                <select asp-for="TypeContrat" class="form-select" required>
+                                    <option value="">-- Sélectionner --</option>
+                                    <option value="1">CDI (Contrat Durée Indéterminée)</option>
+                                    <option value="2">CDD (Contrat Durée Déterminée)</option>
+                                    <option value="3">Stage</option>
+                                    <option value="4">Apprentissage</option>
+                                </select>
+                                <span asp-validation-for="TypeContrat" class="invalid-feedback d-block text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Plage de salaire</label>
+                                <div class="alert alert-info mb-0">
+                                    <small>@Model.SalaireMinMessage <br /> @Model.SalaireMaxMessage</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="DateDebut" class="form-label">Date de début *</label>
+                                <input asp-for="DateDebut" type="date" class="form-control" required />
+                                <span asp-validation-for="DateDebut" class="invalid-feedback d-block text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="DateFin" class="form-label">Date de fin</label>
+                                <input asp-for="DateFin" type="date" class="form-control" />
+                                <small class="text-muted">Obligatoire pour CDD, Stage, Apprentissage. Optionnel pour CDI.</small>
+                                <span asp-validation-for="DateFin" class="invalid-feedback d-block text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="SalaireBase" class="form-label">Salaire de base *</label>
+                                <input asp-for="SalaireBase" type="number" step="0.01" class="form-control" placeholder="0.00" required />
+                                <span asp-validation-for="SalaireBase" class="invalid-feedback d-block text-danger"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="PeriodeEssai" class="form-label mt-2">
+                                    <input asp-for="PeriodeEssai" type="checkbox" class="form-check-input" />
+                                    Période d'essai
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <small>
+                                <strong>Règles métier :</strong><br />
+                                - RG01 : Un seul contrat actif par employé<br />
+                                - RG02 : Le salaire doit respecter la plage du poste
+                            </small>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Ajouter le contrat
+                            </button>
+                            <a href="@Url.Action("Details", "Employe", new { id = Model.EmployeId })" 
+                               class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Annuler
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
